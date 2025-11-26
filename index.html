@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Text:ital@0;1&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style type="text/tailwindcss">
+      @layer utilities { 
+        .font-orbitron {
+          font-family: "Orbitron", sans-serif;
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body>
+    <header class="absolute w-full z-1000">
+      <div class="container mx-auto">
+        <nav class="p-4">
+          <div class="flex justify-between item-center">
+            <div class="logo text-white text-3xl font-orbitron">
+              <a href="#">logo</a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button
+              id="menuBtn"
+              class="lg:hidden text-gray-700 p-2 flex flex-col gap-1.5 z-50 relative"
+            >
+              <span
+                id="line1"
+                class="block w-6 h-0.5 bg-gray-700 transition-all duration-300"
+              ></span>
+              <span
+                id="line2"
+                class="block w-6 h-0.5 bg-gray-700 transition-all duration-300"
+              ></span>
+              <span
+                id="line3"
+                class="block w-6 h-0.5 bg-gray-700 transition-all duration-300"
+              ></span>
+            </button>
+
+            <!-- Desktop Navigation Links -->
+            <ul class="hidden lg:flex items-center space-x-8">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-700 hover:text-blue-600  font-orbitron transition"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-700 hover:text-blue-600 transition font-orbitron"
+                  >About us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-700 hover:text-blue-600 transition font-orbitron"
+                  >Service</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-700 hover:text-blue-600 transition font-orbitron"
+                  >Join us</a
+                >
+              </li>
+            </ul>
+
+            <!-- Desktop CTA Button -->
+            <div class="hidden lg:block">
+              <a
+                href="#"
+                class="bg-white text-black px-6 py-2 rounded-full hover:bg-blue-400 hover:text-white transition font-orbitron"
+                >Create Account</a
+              >
+            </div>
+          </div>
+
+          <!-- Mobile Menu (Hidden by default) -->
+          <div
+            id="mobileMenu"
+            class="lg:hidden fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-300 ease-in-out"
+          >
+            <div
+              class="flex flex-col items-center justify-center h-full space-y-8"
+            >
+              <a
+                href="#"
+                class="text-2xl text-gray-700 font-orbitron hover:text-blue-600 transition"
+                >Home</a
+              >
+              <a
+                href="#"
+                class="text-2xl text-gray-700 font-orbitron hover:text-blue-600 transition"
+                >About us</a
+              >
+              <a
+                href="#"
+                class="text-2xl text-gray-700 font-orbitron hover:text-blue-600 transition"
+                >Service</a
+              >
+              <a
+                href="#"
+                class="text-2xl text-gray-700 font-orbitron hover:text-blue-600 transition"
+                >Join us</a
+              >
+              <a
+                href="#"
+                class="bg-blue-600 text-white font-orbitron px-8 py-3 rounded-lg hover:bg-blue-700 transition text-xl"
+                >Create Account</a
+              >
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="relative w-full h-screen min-h-[500px]">
+        <img
+          src="images/modern room.png"
+          alt="Modern room interior"
+          loading="lazy"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+
+        <!-- <div class="absolute inset-0 bg-black bg-opacity-20"></div> -->
+
+        <!-- Absolute positioning with proper centering -->
+        <div
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full px-4 sm:px-6 lg:px-8"
+        >
+          <div
+            class="bg-white rounded-lg shadow-2xl px-6 py-8 sm:px-10 sm:py-12 lg:px-16 lg:py-14 max-w-sm sm:max-w-md lg:max-w-2xl mx-auto text-center"
+          >
+            <h1
+              class="text-3xl sm:text-4xl lg:text-5xl font-bold font-orbitron mb-3 sm:mb-4 leading-tight"
+            >
+              Factory Direct Pricing
+            </h1>
+            <p
+              class="text-gray-600 text-xs sm:text-sm lg:text-base mb-6 sm:mb-8 leading-relaxed"
+            >
+              Lorem ipsum is simply dummy text of the printing and typesetting
+              industry.
+              <span class="hidden sm:inline"><br /></span>
+              Lorem ipsum has been the industry's standard dummy.
+            </p>
+
+            <a
+              class="bg-[#95A986] text-black px-6 py-2.5 sm:px-8 sm:py-3 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-2 hover:opacity-90 transition"
+              href="#"
+            >
+              EXPLORE DOORS
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="featured py-20">
+        <div class="container max-w-7xl mx-auto px-4">
+          <h3 class="uppercase text-sm md:text-base">Featured Products</h3>
+          <h2 class="text-2xl md:text-4xl uppercase font-bold mb-6 md:mb-10">
+            top products
+          </h2>
+
+          <div class="flex flex-wrap -mx-3 md:-mx-4 lg:-mx-5">
+            <!-- Product Card 1 -->
+            <div
+              class="w-full sm:w-1/2 lg:w-1/4 px-3 md:px-4 lg:px-5 mb-6 md:mb-8"
+            >
+              <img
+                src="images/card1.png"
+                alt="Product 1"
+                loading="lazy"
+                class="w-full h-auto"
+              />
+              <div class="star flex text-[#95A986] mb-3 mt-3 gap-1">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-sm md:text-base mb-3">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Turpis
+                dignissim.
+              </p>
+              <a
+                href="#"
+                class="inline-block font-semibold hover:text-[#95A986] transition-colors"
+                >Price $229.00</a
+              >
+            </div>
+
+            <!-- Product Card 2 -->
+            <div
+              class="w-full sm:w-1/2 lg:w-1/4 px-3 md:px-4 lg:px-5 mb-6 md:mb-8"
+            >
+              <img
+                src="images/card2.png"
+                alt="Product 2"
+                loading="lazy"
+                class="w-full h-auto"
+              />
+              <div class="star flex text-[#95A986] mb-3 mt-3 gap-1">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-sm md:text-base mb-3">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Turpis
+                dignissim.
+              </p>
+              <a
+                href="#"
+                class="inline-block font-semibold hover:text-[#95A986] transition-colors"
+                >Price $229.00</a
+              >
+            </div>
+
+            <!-- Product Card 3 -->
+            <div
+              class="w-full sm:w-1/2 lg:w-1/4 px-3 md:px-4 lg:px-5 mb-6 md:mb-8"
+            >
+              <img
+                src="images/card1.png"
+                alt="Product 3"
+                loading="lazy"
+                class="w-full h-auto"
+              />
+              <div class="star flex text-[#95A986] mb-3 mt-3 gap-1">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-sm md:text-base mb-3">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Turpis
+                dignissim.
+              </p>
+              <a
+                href="#"
+                class="inline-block font-semibold hover:text-[#95A986] transition-colors"
+                >Price $229.00</a
+              >
+            </div>
+
+            <!-- Product Card 4 -->
+            <div
+              class="w-full sm:w-1/2 lg:w-1/4 px-3 md:px-4 lg:px-5 mb-6 md:mb-8"
+            >
+              <img
+                src="images/card2.png"
+                alt="Product 4"
+                loading="lazy"
+                class="w-full h-auto"
+              />
+              <div class="star flex text-[#95A986] mb-3 mt-3 gap-1">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-sm md:text-base mb-3">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Turpis
+                dignissim.
+              </p>
+              <a
+                href="#"
+                class="inline-block font-semibold hover:text-[#95A986] transition-colors"
+                >Price $229.00</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="our py-12">
+        <div class="container max-w-7xl mx-auto px-4 py-8 lg:py-12">
+          <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 xl:gap-16">
+            <!-- Image Section -->
+            <div
+              class="w-full lg:w-1/2 relative min-h-[320px] sm:min-h-[380px] md:min-h-[450px] lg:min-h-[500px] xl:min-h-[550px]"
+            >
+              <!-- Main/Bigger Image -->
+              <div class="w-[70%] sm:w-[65%] md:w-[70%] lg:w-[75%]">
+                <figure class="w-full">
+                  <img
+                    src="images/biggerroom.png"
+                    alt="Main room image"
+                    loading="lazy"
+                    class="w-full min-h-120 rounded-lg shadow-lg sm:ms-30"
+                  />
+                </figure>
+              </div>
+
+              <!-- Smaller Overlapping Image -->
+              <div
+                class="absolute bottom-0 right-0 w-[55%] sm:w-[50%] md:w-[55%] lg:w-[55%]"
+              >
+                <figure>
+                  <img
+                    src="images/smallerpic.png"
+                    alt="Detail image"
+                    loading="lazy"
+                    class="w-50 h-auto rounded-lg shadow-2xl border-3 sm:border-4 border-white"
+                  />
+                </figure>
+              </div>
+            </div>
+
+            <!-- Content Section -->
+            <div
+              class="w-full lg:w-1/2 flex flex-col justify-center mt-6 lg:mt-0"
+            >
+              <h2
+                class="text-2xl sm:text-3xl md:text-4xl lg:text-4xl xl:text-5xl font-bold text-gray-900 leading-tight uppercase"
+              >
+                OUR SUCCESS<br />STORIES
+              </h2>
+
+              <div class="mt-5 sm:mt-6 md:mt-7 lg:mt-8">
+                <img
+                  src="images/design1.png"
+                  alt="Decorative design"
+                  loading="lazy"
+                  class="h-6 sm:h-7 md:h-8 lg:h-9"
+                />
+              </div>
+
+              <p
+                class="text-sm sm:text-base md:text-base lg:text-base text-gray-600 leading-relaxed mt-5 sm:mt-6 md:mt-7 lg:mt-8 max-w-2xl"
+              >
+                Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting
+                Industry. Lorem Ipsum Has Been The Industry's Standard Dummy
+                Text Ever Since The 1500s, When An Unknown Printer Took A Galley
+                Of Type And Scrambled It To Make A Type Specimen Book. It Has
+                Survived Not Only Five Centuries, But Also The Leap Into
+                Electronic Typesetting, Remaining Essentially Unchanged. It Was
+                Software Like Aldus PageMaker Including Versions Of Lorem Ipsum.
+                Lorem Ipsum Has Been The Industry's Standard Dummy Text Ever
+                Since The 1500s.
+              </p>
+
+              <div class="mt-6 sm:mt-7 md:mt-8 lg:mt-9">
+                <a
+                  href="#"
+                  class="inline-block uppercase px-8 sm:px-9 md:px-10 lg:px-12 py-2.5 sm:py-3 md:py-3 lg:py-3.5 rounded-3xl bg-[#95A986] text-white text-sm sm:text-base font-medium hover:bg-[#7d8f71] transition-colors shadow-md hover:shadow-lg"
+                >
+                  Read more
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="why py-12">
+        <div class="container max-w-7xl mx-auto">
+          <div class="whycontent">
+            <h4 class="uppercase text-center">why choose us</h4>
+            <h2 class="uppercase text-center text-2xl">Advantages we offer</h2>
+          </div>
+
+          <div class="shop flex flex-wrap justify-around mt-20 text-center">
+            <div class="shopwidely">
+              <figure>
+                <img
+                  src="images/bag.png"
+                  alt="image"
+                  loading="lazy"
+                  class="ms-7"
+                />
+              </figure>
+              <div class="mt-5">
+                <h3 class="uppercase">Shop widely</h3>
+                <h5>lorem ipsum simply dummy</h5>
+              </div>
+            </div>
+
+            <div class="shopwidely">
+              <figure>
+                <img
+                  src="images/tag.png"
+                  alt="image"
+                  loading="lazy"
+                  class="ms-7"
+                />
+              </figure>
+              <div class="mt-5">
+                <h3 class="uppercase">Shop widely</h3>
+                <h5>lorem ipsum simply dummy</h5>
+              </div>
+            </div>
+
+            <div class="shopwidely">
+              <figure>
+                <img
+                  src="images/headphone.png"
+                  alt="image"
+                  loading="lazy"
+                  class="ms-7"
+                />
+              </figure>
+              <div class="mt-5">
+                <h3 class="uppercase">Shop widely</h3>
+                <h5>lorem ipsum simply dummy</h5>
+              </div>
+            </div>
+
+            <div class="shopwidely">
+              <figure>
+                <img
+                  src="images/right.png"
+                  alt="image"
+                  loading="lazy"
+                  class="ms-7"
+                />
+              </figure>
+              <div class="mt-5">
+                <h3 class="uppercase">Shop widely</h3>
+                <h5>lorem ipsum simply dummy</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="new py-11">
+        <div class="container mx-auto max-w-7xl">
+          <div class="newcontent">
+            <h4 class="uppercase">New Products</h4>
+            <h3 class="uppercase text-3xl">New Arrivals</h3>
+          </div>
+          <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="card3">
+                  <img src="images/card3.png" alt="image" loading="lazy" />
+                  <div class="flex mt-3 text-[#95A986]">
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                  </div>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur <br />adipiscing
+                    elit. Turpis dignissim.
+                  </p>
+                  <h3 class="mt-2">Price $229.00</h3>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="card1">
+                  <img src="images/card1.png" alt="image" loading="lazy" />
+                  <div class="flex mt-3 text-[#95A986]">
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                  </div>
+
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur <br />adipiscing
+                    elit. Turpis dignissim.
+                  </p>
+                  <h3 class="mt-3">Price $229.00</h3>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="card2">
+                  <img src="images/card2.png" alt="image" loading="lazy" />
+                  <div class="flex mt-3 text-[#95A986]">
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                  </div>
+
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur <br />adipiscing
+                    elit. Turpis dignissim.
+                  </p>
+
+                  <h3 class="mt-3">Price $229.00</h3>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="card3">
+                  <img src="images/card3.png" alt="image" loading="lazy" />
+                  <div class="flex mt-3 text-[#95A986]">
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                  </div>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur <br />adipiscing
+                    elit. Turpis dignissim.
+                  </p>
+                  <h3 class="mt-2">Price $229.00</h3>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="card1">
+                  <img src="images/card1.png" alt="image" loading="lazy" />
+                  <div class="flex mt-3 text-[#95A986]">
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                  </div>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur <br />adipiscing
+                    elit. Turpis dignissim.
+                  </p>
+                  <h3 class="mt-2">Price $229.00</h3>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="card2">
+                  <img src="images/card2.png" alt="image" loading="lazy" />
+                  <div class="flex mt-3 text-[#95A986]">
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                  </div>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur <br />adipiscing
+                    elit. Turpis dignissim.
+                  </p>
+                  <h3 class="mt-2">Price $229.00</h3>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="card2">
+                  <img src="images/card3.png" alt="image" loading="lazy" />
+                  <div class="flex mt-3 text-[#95A986]">
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                  </div>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur <br />adipiscing
+                    elit. Turpis dignissim.
+                  </p>
+                  <h3 class="mt-2">Price $229.00</h3>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="card2">
+                  <img src="images/card1.png" alt="image" loading="lazy" />
+                  <div class="flex mt-3 text-[#95A986]">
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                    <div><i class="fa-solid fa-star"></i></div>
+                  </div>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur <br />adipiscing
+                    elit. Turpis dignissim.
+                  </p>
+                  <h3 class="mt-2">Price $229.00</h3>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-20">
+      <div class="container mx-auto max-w-7xl">
+        <div class="flex flex-wrap justify-between">
+          <div class="getup">
+            <span class="uppercase text-xl">Get up to 10% off!</span>
+            <div>
+              Be the first to know about new arrivals and <br />exclusive
+              offers.
+            </div>
+            <form action="submit">
+              <div class="get mt-3">
+                <input
+                  type="text"
+                  placeholder="enter your text"
+                  class="px-16 py-3 rounded-3xl border-1 border-[#95A986]"
+                />
+              </div>
+
+              <div class="formbtn mt-5">
+                <input
+                  type="submit"
+                  value="SUBSCRIBE"
+                  class="px-8 py-3 bg-[#95A986] rounded-4xl"
+                />
+              </div>
+            </form>
+          </div>
+
+          <ul class="quick">
+            <span class="uppercase text-xl mb-5">quick links</span>
+            <div class="mt-3">
+              <li><a href="#">Home</a></li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Shop Now</a></li>
+              <li><a href="#">Blog</a></li>
+            </div>
+          </ul>
+
+          <ul class="institunal">
+            <span class="uppercase text-xl">Institutional</span>
+            <div class="mt-3">
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms & Conditions</a></li>
+            </div>
+          </ul>
+
+          <ul class="social">
+            <span class="uppercase text-xl">Social media</span>
+            <div class="flex justify-evenly mt-5">
+              <li>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              </li>
+            </div>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="mt-7" />
+      <div class="text-center p-3">
+        Copyright © 2025 – <a href="#">CabinetMark LLC </a>– All Rights Reserved
+      </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+      var swiper = new Swiper(".new .mySwiper", {
+        slidesPerView: 4,
+        spaceBetween: 10,
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+
+        breakpoints: {
+          1024: {
+            slidesPerView: 4,
+          },
+
+          575: {
+            slidesPerView: 3,
+          },
+
+           480: {
+            slidesPerView: 2,
+           },
+
+           320:{
+             slidesPerView:2,
+           }
+        },
+      });
+    </script>
+
+    <script>
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("translate-x-full");
+      });
+    </script>
+  </body>
+</html>
